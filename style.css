@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Fira Code', monospace;
+    background: #020205;
+    background-image: 
+        linear-gradient(rgba(0, 255, 102, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 102, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: #00ff66;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.gallery-wrapper {
+    max-width: 1200px;
+    width: 90%;
+    padding: 40px 0;
+    text-align: center;
+}
+
+/* ================= PROFILE HEADER VIP LAYOUT ================= */
+.cyber-profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+/* 🔥 PIC BACKROUND ME LOCK HAI (AB PIC NAHI GHOOMEGI, BILKUL SEEDHI RAHEGI) */
+.profile-avatar-wrapper {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+    
+    /* 📸 BACKGROUND IMAGE CONFIGURATION (Position 30% Perfectly Aligned) */
+    background-image: url('DP.jpeg');
+    background-size: cover;
+    background-position: center 30%; 
+    background-repeat: no-repeat;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid transparent; 
+}
+
+/* 🔥 ROTATING DASH LAYER OVERLAY (SIRF YE GREEN DASHED LAYER CHAKKAR KAATEGI) */
+.profile-avatar-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -4px; left: -4px; right: -4px; bottom: -4px;
+    border-radius: 50%;
+    border: 2px dashed #00ff66; /* Green dashed circle line ---- */
+    animation: rotate-scope 20s linear infinite; 
+    pointer-events: none;
+}
+
+.header-text-block {
+    text-align: left;
+}
+
+h1 {
+    font-size: 2.8rem;
+    margin: 0 0 5px 0;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #00ff66;
+    text-shadow: 0 0 15px rgba(0, 255, 102, 0.7);
+}
+
+.subtitle {
+    color: #008833;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* ================= OPERATIONAL TABS BUTTONS ================= */
+.filter-buttons {
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: #05050a;
+    border: 1px solid #00aa44;
+    color: #00aa44;
+    padding: 10px 20px;
+    font-family: 'Fira Code', monospace;
+    font-weight: 600;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background: #00ff66;
+    color: #020205;
+    border-color: #00ff66;
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.6);
+}
+
+/* ================= MAIN SYSTEM GRID CONSTRUCTION ================= */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* ELITE CODE-BASED CYBER CARDS */
+.cyber-node-card {
+    background: #04040c;
+    border: 1px solid rgba(0, 255, 102, 0.2);
+    border-radius: 4px;
+    aspect-ratio: 4/3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0 0 0;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.cyber-node-card::before {
+    content: ''; position: absolute; top: 8px; left: 8px; width: 8px; height: 8px;
+    border-top: 2px solid #00aa44; border-left: 2px solid #00aa44; opacity: 0.6;
+}
+.cyber-node-card::after {
+    content: ''; position: absolute; bottom: 45px; right: 8px; width: 8px; height: 8px;
+    border-bottom: 2px solid #00aa44; border-right: 2px solid #00aa44; opacity: 0.6;
+}
+
+.card-glow-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(180deg, rgba(0,255,102,0.02) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+.terminal-vector {
+    font-size: 50px;
+    color: #00ff66;
+    opacity: 0.6;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.matrix-vector-text {
+    font-size: 32px;
+    font-weight: 700;
+    color: #00ff66;
+    opacity: 0.6;
+    margin-top: 25px;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Status Info Bar at Bottom */
+.card-status-bar {
+    width: 100%; background: rgba(0, 255, 102, 0.04);
+    border-top: 1px solid rgba(0, 255, 102, 0.15);
+    padding: 8px 0; font-size: 11px; font-weight: 600;
+    display: flex; justify-content: space-around;
+    color: #00aa44; transition: all 0.3s ease;
+}
+
+.status-active { color: #ff3333; text-shadow: 0 0 5px rgba(255,51,51,0.4); }
+.status-pending { color: #00e1ff; text-shadow: 0 0 5px rgba(0,225,255,0.4); }
+.status-matrix { color: #00ff66; text-shadow: 0 0 5px rgba(0,255,102,0.4); }
+
+/* Hover Animations */
+.cyber-node-card:hover {
+    transform: translateY(-5px);
+    border-color: #00ff66;
+    box-shadow: 0 0 25px rgba(0, 255, 102, 0.35);
+}
+
+.cyber-node-card:hover .terminal-vector,
+.cyber-node-card:hover .matrix-vector-text {
+    opacity: 1; transform: scale(1.08); color: #ffffff;
+    text-shadow: 0 0 15px #00ff66;
+}
+
+.cyber-node-card:hover .card-status-bar {
+    background: rgba(0, 255, 102, 0.1);
+    color: #ffffff; border-top-color: #00ff66;
+}
+
+/* ================= LIGHTBOX MODAL DESIGN ================= */
+.lightbox {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(2, 2, 5, 0.98); display: none; justify-content: center; align-items: center; z-index: 9999;
+}
+.lightbox.active { display: flex; }
+
+.cyber-modal {
+    background: #04040c;
+    border: 2px solid #00ff66;
+    padding: 40px; width: 90%; max-width: 500px;
+    border-radius: 4px; box-shadow: 0 0 40px rgba(0, 255, 102, 0.5);
+    text-align: left; position: relative;
+}
+
+#modal-label {
+    margin: 0 0 15px 0; font-size: 18px; color: #ffffff;
+    border-bottom: 1px dashed #00ff66; padding-bottom: 10px; letter-spacing: 1px;
+}
+
+#modal-info {
+    font-size: 14px; color: #00ff66; line-height: 1.6; margin: 0;
+}
+
+.close-btn {
+    position: absolute; top: 20px; right: 30px; font-size: 35px; color: #ff3333; cursor: pointer; transition: 0.3s;
+}
+.close-btn:hover { transform: rotate(90deg); color: #ff0000; }
+
+/* ================= RADAR SCANNING ROTATION TRACK ================= */
+@keyframes rotate-scope {
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Viewports */
+@media (max-width: 768px) {
+    .cyber-profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    .header-text-block {
+        text-align: center;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+}
